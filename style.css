@@ -1,0 +1,599 @@
+:root {
+  /* Cute Tropical Day Theme */
+  --bg-sky: #7dd3fc;
+  --bg-ocean-1: #38bdf8;
+  --bg-ocean-2: #0284c7;
+  --bg-ocean-3: #0369a1;
+  --sun-color: #fef08a;
+  --sun-glow: rgba(254, 240, 138, 0.4);
+
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: #93c5fd;
+  --text-main: #0c4a6e;
+  --text-muted: #0369a1;
+  --card-bg: #ffffff;
+  --card-border: #bae6fd;
+  
+  --accent: #0ea5e9;
+  --accent-hover: #0284c7;
+  --accent-light: #e0f2fe;
+  --accent-text: #ffffff;
+  
+  --done-bg: #f0fdf4;
+  --done-border: #bbf7d0;
+  --done-text: #15803d;
+  
+  --danger: #f43f5e;
+  --danger-hover: #e11d48;
+  --danger-light: #ffe4e6;
+  
+  --shadow-soft: 0 12px 28px rgba(12, 74, 110, 0.16);
+  --shadow-card: 0 6px 16px rgba(12, 74, 110, 0.08);
+  --font-heading: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+body.dark {
+  /* Bioluminescent Lagoon Night Theme */
+  --bg-sky: #082f49;
+  --bg-ocean-1: #0c4a6e;
+  --bg-ocean-2: #0369a1;
+  --bg-ocean-3: #0284c7;
+  --sun-color: #22d3ee;
+  --sun-glow: rgba(34, 211, 238, 0.25);
+
+  --panel-bg: rgba(12, 45, 66, 0.88);
+  --panel-border: #0ea5e9;
+  --text-main: #f0f9ff;
+  --text-muted: #67e8f9;
+  --card-bg: rgba(14, 55, 78, 0.85);
+  --card-border: #0284c7;
+  
+  --accent: #22d3ee;
+  --accent-hover: #06b6d4;
+  --accent-light: #083344;
+  --accent-text: #022c22;
+  
+  --done-bg: rgba(21, 128, 61, 0.25);
+  --done-border: #22c55e;
+  --done-text: #86efac;
+  
+  --danger: #f43f5e;
+  --danger-hover: #e11d48;
+  --danger-light: #311116;
+  
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 🌴 CSS TROPICAL BACKGROUND (No external files needed) */
+.tropical-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, var(--bg-sky) 0%, var(--bg-ocean-1) 35%, var(--bg-ocean-2) 70%, var(--bg-ocean-3) 100%);
+  overflow: hidden;
+}
+
+.sun-glow {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sun-color) 0%, var(--sun-glow) 60%, transparent 100%);
+  opacity: 0.75;
+}
+
+/* Rolling ocean waves at the bottom */
+.wave-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 43% 45% 0 0;
+  transform: translate3d(0, 0, 0);
+  animation: waveMotion 16s linear infinite;
+}
+
+.wave-2 {
+  bottom: -15px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.08);
+  animation: waveMotion 22s linear infinite reverse;
+}
+
+/* Floating tropical doodles */
+.leaf {
+  position: absolute;
+  font-size: 2.2rem;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.35;
+  animation: drift 10s ease-in-out infinite;
+}
+
+.leaf-1 { top: 12%; left: 6%; animation-delay: 0s; font-size: 3.5rem; }
+.leaf-2 { top: 55%; left: 3%; animation-delay: 2s; font-size: 2.5rem; }
+.leaf-3 { top: 82%; left: 12%; animation-delay: 4s; }
+.leaf-4 { top: 8%; right: 28%; animation-delay: 1.5s; }
+.leaf-5 { top: 40%; right: 5%; animation-delay: 3s; font-size: 3rem; }
+.leaf-6 { bottom: 15%; right: 15%; animation-delay: 5s; }
+
+@keyframes waveMotion {
+  0% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(-25%) scaleY(1.1); }
+  100% { transform: translateX(-50%) scaleY(1); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(10deg); }
+}
+
+/* 📐 LAYOUT */
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  align-items: start;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* 🏠 CARDS & CONTAINERS */
+.sidebar, .app {
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 3px solid var(--panel-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+}
+
+/* SIDEBAR / SETTINGS */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed var(--panel-border);
+  padding-bottom: 0.75rem;
+}
+
+.sidebar-header h2 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.field input {
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  border: 2px solid var(--panel-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pill-btn, .secondary-btn, .danger-btn {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.55rem 1rem;
+  border-radius: 16px;
+  cursor: pointer;
+  border: 2px solid var(--panel-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  transition: all 0.15s ease;
+}
+
+.pill-btn:hover, .secondary-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.clear-btn {
+  border-color: var(--done-border);
+  color: var(--done-text);
+}
+.clear-btn:hover {
+  background: var(--done-bg);
+}
+
+.sidebar-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.danger-btn {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.danger-btn:hover {
+  background: var(--danger-light);
+  transform: translateY(-2px);
+}
+
+.sidebar-note {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+/* 🌴 MAIN APP */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.greeting-text {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.app-header h1 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.open-settings-btn {
+  display: none; /* Desktop only */
+}
+
+.status-text {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--accent-light);
+  color: var(--text-muted);
+  padding: 0.35rem 0.75rem;
+  border-radius: 12px;
+}
+
+/* INPUT FORM */
+.todo-form {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 0.95rem 1.25rem;
+  border-radius: 20px;
+  border: 3px solid var(--panel-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.15s ease;
+  box-shadow: var(--shadow-card);
+}
+
+.todo-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+}
+
+.todo-form button {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0 1.5rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: var(--shadow-card);
+}
+
+.todo-form button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* TOOLBAR & FILTERS */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: flex;
+  gap: 0.35rem;
+  background: var(--card-bg);
+  padding: 0.3rem;
+  border-radius: 16px;
+  border: 2px solid var(--panel-border);
+}
+
+.filter-btn {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.remaining-count {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--accent-light);
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+}
+
+/* TODO LIST ITEMS */
+.todo-list {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.15s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+}
+
+.todo-item input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--panel-border);
+  border-radius: 7px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  background: var(--card-bg);
+  transition: all 0.15s ease;
+}
+
+.todo-item input[type="checkbox"]::before {
+  content: "✨";
+  font-size: 0.8rem;
+  transform: scale(0);
+  transition: transform 0.1s ease;
+}
+
+.todo-item input[type="checkbox"]:checked {
+  background: #22c55e;
+  border-color: #22c55e;
+}
+
+.todo-item input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+.todo-item.is-completed {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+}
+
+.todo-item.is-completed .todo-title {
+  text-decoration: line-through;
+  color: var(--done-text);
+  opacity: 0.7;
+}
+
+.todo-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.delete-btn {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  border: 2px solid var(--danger);
+  background: var(--card-bg);
+  color: var(--danger);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.delete-btn:hover {
+  background: var(--danger-light);
+  transform: scale(1.05);
+}
+
+.todo-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--panel-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+/* 📱 RESPONSIVE MEDIA QUERIES */
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .open-settings-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.85rem;
+    background: var(--card-bg);
+    border: 2px solid var(--panel-border);
+    border-radius: 14px;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 285px;
+    border-radius: 0 28px 28px 0;
+    z-index: 50;
+    transform: translateX(-105%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 47, 73, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 40;
+  }
+
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .todo-form button {
+    padding: 0.85rem;
+  }
+}

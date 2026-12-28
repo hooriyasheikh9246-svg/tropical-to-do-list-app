@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌴 Tropical To-Do Adventure! 🥥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Natural animated tropical backdrop built entirely in CSS -->
+  <div class="tropical-bg" aria-hidden="true">
+    <div class="sun-glow"></div>
+    <div class="wave-layer wave-1"></div>
+    <div class="wave-layer wave-2"></div>
+    <div class="leaf leaf-1">🌴</div>
+    <div class="leaf leaf-2">🌿</div>
+    <div class="leaf leaf-3">🥥</div>
+    <div class="leaf leaf-4">🌺</div>
+    <div class="leaf leaf-5">🍍</div>
+    <div class="leaf leaf-6">🐠</div>
+  </div>
+
+  <div class="layout">
+    <!-- Sidebar / Settings Drawer -->
+    <aside id="sidebar" class="sidebar" aria-label="Island Settings">
+      <div class="sidebar-header">
+        <h2><span>⚙️</span> Island Settings</h2>
+        <button id="close-sidebar-btn" type="button" class="icon-btn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="settings-content">
+        <label class="field">
+          <span>🏷️ Explorer Name</span>
+          <input id="name-input" type="text" placeholder="Your name..." maxlength="25" />
+        </label>
+
+        <div class="setting-row">
+          <span>🌓 Island Time</span>
+          <button id="theme-toggle-btn" type="button" class="pill-btn">☀️ Day Mode</button>
+        </div>
+
+        <div class="setting-row">
+          <span>🧹 Clear Completed</span>
+          <button id="clear-completed-btn" type="button" class="pill-btn clear-btn">Clear Done</button>
+        </div>
+
+        <div class="sidebar-actions">
+          <button id="export-btn" type="button" class="secondary-btn">💾 Save Backup</button>
+          <button id="reset-all-btn" type="button" class="danger-btn">💥 Reset Island</button>
+        </div>
+      </div>
+
+      <p class="sidebar-note">Saved right in your browser! 🌊</p>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Main App Card -->
+    <main class="app">
+      <header class="app-header">
+        <div class="branding">
+          <p id="greeting-text" class="greeting-text">ALOHA, EXPLORER! 👋</p>
+          <h1>Tropical To-Do 🌴</h1>
+        </div>
+        <div class="header-actions">
+          <span id="status-text" class="status-text">🏝️ Saved</span>
+          <button id="open-sidebar-btn" type="button" class="open-settings-btn" aria-label="Open settings">
+            ⚙️ Settings
+          </button>
+        </div>
+      </header>
+
+      <!-- Input Form -->
+      <form id="todo-form" class="todo-form">
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="What's next on your adventure? 🥥"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Add Task ✨</button>
+      </form>
+
+      <!-- Toolbar / Filters -->
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all">All Tasks</button>
+          <button type="button" class="filter-btn" data-filter="active">To Do</button>
+          <button type="button" class="filter-btn" data-filter="completed">Done 🎉</button>
+        </div>
+        <span id="remaining-count" class="remaining-count">0 left</span>
+      </div>
+
+      <!-- Todo List -->
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
